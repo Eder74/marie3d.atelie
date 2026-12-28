@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mariê 3D Ateliê</title>
+<meta name="description" content="Peças religiosas, amigurumis, chaveiros e presentes personalizados, impressos em 3D e finalizados à mão pelo Mariê 3D Ateliê.">
+<link rel="icon" href="img/logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="aviso" hidden></div>
+
+<div id="loja">
+<header class="top"><div class="w">
+  <a class="marca" href="#topo"><img src="img/logo.png" alt="" width="56" height="56">Mariê 3D Ateliê</a>
+  <nav aria-label="Seções"><a href="#catalogo">Catálogo</a><a href="#encomendas">Encomendas</a><button data-a="acompanhar">Acompanhar pedido</button></nav>
+  <button class="b p" data-a="carrinho" id="btCar">Carrinho <span class="num" id="nCar">0</span></button>
+</div></header>
+<section class="hero" id="topo"><div class="w">
+  <div class="t"><h1>Ideias que ganham forma</h1>
+  <p>Peças religiosas, amigurumis, chaveiros e presentes personalizados, impressos em 3D e finalizados à mão em cada detalhe.</p>
+  <div class="bs"><a class="b p" href="#catalogo">Ver catálogo</a><a class="b" href="#encomendas">Pedir sob encomenda</a></div></div>
+  <div class="trio"><button data-a="abrir" data-id="maria" aria-label="Ver Maria"><img src="img/maria.jpg" alt="Miniatura de Maria em oração"></button><button data-a="abrir" data-id="ns-gracas" aria-label="Ver Nossa Senhora das Graças"><img src="img/ns-gracas.jpg" alt="Imagem de Nossa Senhora das Graças"></button><button data-a="abrir" data-id="banguela" aria-label="Ver Banguela"><img src="img/banguela.jpg" alt="Dragãozinho preto de olhos verdes"></button></div>
+</div></section>
+
+<main id="catalogo"><div class="w"><h2>Catálogo</h2>
+  <div class="filtro"><input type="search" id="busca" placeholder="Buscar peça" aria-label="Buscar peça"><label class="ck"><input type="checkbox" id="pronta">Só pronta entrega</label>
+  <select id="ordem" aria-label="Ordenar"><option value="">Em destaque</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome</option></select></div>
+  <div class="cats" id="cats"></div><div class="gr" id="grade"></div><nav class="pgs" id="pgLoja" aria-label="Páginas do catálogo"></nav></div></main>
+
+<section class="enc" id="encomendas"><div class="w"><div><h2>Tem uma ideia? A gente transforma em peça</h2><p>Lembrancinhas de batizado, aniversário e casamento, colecionáveis, letreiros, chaveiros com nome e peças para a sua empresa. Conte o que imaginou e fazemos um orçamento.</p></div><a class="b" id="zapOrc" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a></div></section>
+<footer><div class="w"><img src="img/logo.png" alt="Mariê 3D Ateliê" width="72" height="72"><span>© 2026 Mariê 3D Ateliê</span><a id="insta" target="_blank" rel="noopener"></a><a id="zap" target="_blank" rel="noopener"></a><button class="lk" data-a="acompanhar">Acompanhar pedido</button></div></footer>
+</div>
+
+<dialog id="dlProd"></dialog>
+<dialog id="dlCar" aria-label="Carrinho"><div><button class="fx" data-a="fechar" aria-label="Fechar">×</button><h2>Seu pedido</h2><div id="carItens" style="display:grid;gap:14px"></div>
+<form id="fPed">
+<label class="f">Seu nome<input id="cNome" autocomplete="name" required maxlength="80"></label>
+<label class="f">WhatsApp com DDD<input id="cFone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(62) 90000-0000" maxlength="20"></label>
+<div class="dois"><label class="f">Como receber<select id="cEntrega"><option>Retirada</option><option>Entrega</option></select></label><label class="f">Pagamento<select id="cPag"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></label></div>
+<label class="f" id="boxEnd" hidden>Endereço de entrega<textarea id="cEnd" rows="2" maxlength="250" autocomplete="street-address"></textarea></label>
+<label class="f">Observações (opcional)<textarea id="cObs" rows="2" maxlength="400"></textarea></label>
+<p class="erro" id="erPed" role="alert"></p><button class="b p" id="btPed">Enviar pedido</button></form></div></dialog>
+<dialog id="dlConf"></dialog>
+<dialog id="dlAc"><button class="fx" data-a="fechar" aria-label="Fechar">×</button><form id="fAc" style="display:grid;gap:14px"><h2 style="font-size:26px;padding-right:44px">Acompanhar pedido</h2>
+<label class="f">Código do pedido<input id="aCod" required maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="Ex.: K7M2P"></label><label class="f">4 últimos números do seu WhatsApp<input id="aFim" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></label><button class="b p">Consultar</button></form><div id="rAc" aria-live="polite" style="margin-top:16px"></div></dialog>
+
+<div id="toast" role="status" hidden></div>
+
+<script src="firebase-config.js"></script><script src="config.js"></script><script src="catalogo.js"></script><script src="regras.js"></script><script src="dados.js"></script><script src="comum.js"></script><script src="app.js"></script>
+</body></html>
