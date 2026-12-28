@@ -6,32 +6,44 @@
 <meta name="description" content="Peças religiosas, amigurumis, chaveiros e presentes personalizados, impressos em 3D e finalizados à mão pelo Mariê 3D Ateliê.">
 <link rel="icon" href="img/logo.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Urbanist:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <div id="aviso" hidden></div>
 
 <div id="loja">
-<header class="top"><div class="w">
-  <a class="marca" href="#topo"><img src="img/logo.png" alt="" width="56" height="56">Mariê 3D Ateliê</a>
-  <nav aria-label="Seções"><a href="#catalogo">Catálogo</a><a href="#encomendas">Encomendas</a><button data-a="acompanhar">Acompanhar pedido</button></nav>
-  <button class="b p" data-a="carrinho" id="btCar">Carrinho <span class="num" id="nCar">0</span></button>
-</div></header>
-<section class="hero" id="topo"><div class="w">
-  <div class="t"><h1>Ideias que ganham forma</h1>
-  <p>Peças religiosas, amigurumis, chaveiros e presentes personalizados, impressos em 3D e finalizados à mão em cada detalhe.</p>
-  <div class="bs"><a class="b p" href="#catalogo">Ver catálogo</a><a class="b" href="#encomendas">Pedir sob encomenda</a></div></div>
-  <div class="trio"><button data-a="abrir" data-id="maria" aria-label="Ver Maria"><img src="img/maria.jpg" alt="Miniatura de Maria em oração"></button><button data-a="abrir" data-id="ns-gracas" aria-label="Ver Nossa Senhora das Graças"><img src="img/ns-gracas.jpg" alt="Imagem de Nossa Senhora das Graças"></button><button data-a="abrir" data-id="banguela" aria-label="Ver Banguela"><img src="img/banguela.jpg" alt="Dragãozinho preto de olhos verdes"></button></div>
-</div></section>
+<button class="faixa" id="faixa" data-a="cat" data-c="Promoções" hidden></button>
+<header class="top"><div class="w l1">
+  <a class="marca" href="#topo"><img src="img/logo.png" alt="" width="60" height="60"><span>Mariê 3D Ateliê</span></a>
+  <label class="bu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="busca" placeholder="O que você procura?" aria-label="Buscar peça"></label>
+  <a class="ic insta" target="_blank" rel="noopener" aria-label="Instagram do ateliê"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg><span class="arr"></span></a>
+  <button class="ic" data-a="acompanhar" aria-label="Acompanhar pedido"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>Meu pedido</span></button>
+  <button class="ic" data-a="carrinho" id="btCar" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12.5H4z"/><path d="M8.5 8V7a3.5 3.5 0 0 1 7 0v1"/></svg><b class="num" id="nCar">0</b></button>
+</div><nav class="w l2" id="menu" aria-label="Categorias"></nav></header>
 
-<main id="catalogo"><div class="w"><h2>Catálogo</h2>
-  <div class="filtro"><input type="search" id="busca" placeholder="Buscar peça" aria-label="Buscar peça"><label class="ck"><input type="checkbox" id="pronta">Só pronta entrega</label>
+<section class="hero" id="topo" aria-label="Destaques" aria-roledescription="carrossel"><div class="tr" id="tr">
+<div class="sl" aria-label="1 de 3"><div class="tx"><h1>Ideias que ganham forma</h1><p>Peças impressas em 3D e finalizadas à mão, com carinho em cada detalhe.</p><div class="ac"><a class="b p" href="#catalogo" data-a="cat" data-c="Todos">Ver catálogo</a></div></div><div class="fo"><i><img src="img/maria.jpg" alt="Miniatura de Maria em oração"></i><i><img src="img/ns-gracas.jpg" alt="Nossa Senhora das Graças branca com auréola dourada"></i></div></div>
+<div class="sl" aria-label="2 de 3"><div class="tx"><h2>Fé para ter sempre por perto</h2><p>Imagens, porta-terços e letreiros para a casa, o carro ou um presente que acolhe.</p><div class="ac"><a class="b p" href="#catalogo" data-a="cat" data-c="Religiosos">Ver religiosos</a></div></div><div class="fo"><i><img src="img/porta-terco.jpg" alt="Porta-terço com manto azul"></i><i><img src="img/jesus-faixa.jpg" alt="Jesus com faixa vermelha"></i></div></div>
+<div class="sl" aria-label="3 de 3"><div class="tx"><h2>Feito para uma pessoa só</h2><p>Nome, profissão, pet ou personagem: a peça sai do jeito que você imaginou.</p><div class="ac"><a class="b p" href="#catalogo" data-a="cat" data-c="Personalizados">Ver personalizados</a></div></div><div class="fo"><i><img src="img/porta-caneta.jpg" alt="Porta-caneta personalizado de profissão"></i><i><img src="img/insta-golden.jpg" alt="Golden retriever em 3D ao lado da foto do pet"></i></div></div>
+</div><div class="w ct"><button class="sq" data-a="sl" data-n="-1" aria-label="Destaque anterior"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><div class="pt" id="pt"></div><button class="sq" data-a="sl" data-n="1" aria-label="Próximo destaque"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button><button class="lk" id="pausa" data-a="pausa">Pausar</button></div></section>
+
+<section class="w sec"><h2>Por onde você quer começar?</h2><div class="cr" id="crCat" tabindex="0" aria-label="Categorias"></div></section>
+<section class="w sec" id="secPromo" hidden><div class="ti"><h2>Em promoção</h2><button class="lk" data-a="cat" data-c="Promoções">Ver todas</button></div><div class="cr pro" id="crPromo" tabindex="0" aria-label="Peças em promoção"></div></section>
+<section class="w sec bl">
+  <a href="#catalogo" data-a="cat" data-c="Kits"><img src="img/kit-amigurumis.jpg" alt="Kit de amigurumis de Natal sobre bandeja" loading="lazy"><span><b>Kits prontos para presentear</b>Ver kits e combos</span></a>
+  <a class="zapEmp" target="_blank" rel="noopener"><img src="img/insta-trofeus-lideranca.jpg" alt="Troféus personalizados de homenagem" loading="lazy"><span><b>Para a sua empresa</b>Troféus, letreiros e brindes sob medida</span></a>
+</section>
+
+<main id="catalogo" class="sec"><div class="w"><div class="ti"><h2 id="tCat">Catálogo</h2><span class="mut num" id="nCat2" aria-live="polite"></span></div>
+  <div class="filtro"><label class="ck"><input type="checkbox" id="pronta">Só pronta entrega</label>
   <select id="ordem" aria-label="Ordenar"><option value="">Em destaque</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome</option></select></div>
-  <div class="cats" id="cats"></div><div class="gr" id="grade"></div><nav class="pgs" id="pgLoja" aria-label="Páginas do catálogo"></nav></div></main>
+  <div class="gr" id="grade"></div><nav class="pgs" id="pgLoja" aria-label="Páginas do catálogo"></nav></div></main>
 
-<section class="enc" id="encomendas"><div class="w"><div><h2>Tem uma ideia? A gente transforma em peça</h2><p>Lembrancinhas de batizado, aniversário e casamento, colecionáveis, letreiros, chaveiros com nome e peças para a sua empresa. Conte o que imaginou e fazemos um orçamento.</p></div><a class="b" id="zapOrc" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a></div></section>
-<footer><div class="w"><img src="img/logo.png" alt="Mariê 3D Ateliê" width="72" height="72"><span>© 2026 Mariê 3D Ateliê</span><a id="insta" target="_blank" rel="noopener"></a><a id="zap" target="_blank" rel="noopener"></a><button class="lk" data-a="acompanhar">Acompanhar pedido</button></div></footer>
+<section class="sec igs" id="instagram" hidden><div class="w cb2"><a class="arroba insta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg><span class="arr"></span></a><p>Bastidores, encomendas prontas e novidades do ateliê.</p><a class="b p insta" target="_blank" rel="noopener">Seguir no Instagram</a></div><div class="mq" id="mq"></div></section>
+
+<section class="w sec enc" id="encomendas"><div><h2>Tem uma ideia? A gente transforma em peça</h2><p>Lembrancinhas de batizado, aniversário e casamento, colecionáveis, letreiros e chaveiros com nome. Conte o que imaginou e fazemos um orçamento.</p></div><a class="b p" id="zapOrc" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a></section>
+<footer><div class="w"><img src="img/logo.png" alt="Mariê 3D Ateliê" width="84" height="84"><nav aria-label="Rodapé"><a href="#catalogo" data-a="cat" data-c="Todos">Catálogo</a><button data-a="acompanhar">Acompanhar pedido</button><a id="zap" target="_blank" rel="noopener"></a><a class="insta" target="_blank" rel="noopener"><span class="arr"></span></a></nav><span class="mut">© 2026 Mariê 3D Ateliê</span></div></footer>
 </div>
 
 <dialog id="dlProd"></dialog>
@@ -45,7 +57,7 @@
 <p class="erro" id="erPed" role="alert"></p><button class="b p" id="btPed">Enviar pedido</button></form></div></dialog>
 <dialog id="dlConf"></dialog>
 <dialog id="dlAc"><button class="fx" data-a="fechar" aria-label="Fechar">×</button><form id="fAc" style="display:grid;gap:14px"><h2 style="font-size:26px;padding-right:44px">Acompanhar pedido</h2>
-<label class="f">Código do pedido<input id="aCod" required maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="Ex.: K7M2P"></label><label class="f">4 últimos números do seu WhatsApp<input id="aFim" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></label><button class="b p">Consultar</button></form><div id="rAc" aria-live="polite" style="margin-top:16px"></div></dialog>
+<label class="f">Código do pedido<input id="aCod" required maxlength="16" autocapitalize="off" autocomplete="off" placeholder="Ex.: Mari3d-K7M2P"></label><label class="f">4 últimos números do seu WhatsApp<input id="aFim" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4"></label><button class="b p">Consultar</button></form><div id="rAc" aria-live="polite" style="margin-top:16px"></div></dialog>
 
 <div id="toast" role="status" hidden></div>
 
