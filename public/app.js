@@ -135,7 +135,7 @@ addEventListener("submit", async e => {
     const r = $("rAc"); r.textContent = "Consultando";
     try {
       const p = await BD.acompanhar($("aCod").value.trim().replace(/^#?mari3d-?/i, ""), $("aFim").value);
-      r.innerHTML = p ? `<p style="font-size:22px;font-weight:800">${CLIENTE[p.status]}</p><p class="mut">Pedido de ${new Date(p.criado).toLocaleDateString("pt-BR")}, ${p.pago ? "pagamento recebido" : "pagamento pendente"}</p><p>${p.itens.map(i => `${i.qtd}× ${esc(i.nome)}`).join("<br>")}</p>` : p === null ? "Não encontramos esse pedido. Confira o código e os números." : `Consulte seu pedido pelo WhatsApp ${L.whatsappTexto}.`;
+      r.innerHTML = p ? `<p style="font-size:22px;font-weight:800">${CLIENTE[p.status]}</p><p class="mut">Pedido de ${new Date(p.criado).toLocaleDateString("pt-BR")}, ${p.pago ? "pagamento recebido" : p.recebido > 0 ? "pago em parte" : "pagamento pendente"}</p>${p.total == null ? "" : `<div class="fz num"><div><span>Total</span><b>${rs(p.total)}</b></div><div><span>Pago</span><b>${rs(p.recebido)}</b></div>${p.status === "cancelado" ? "" : `<div><span>Falta</span><b>${rs(Math.max(0, p.total - p.recebido))}</b></div>`}</div>`}<p>${p.itens.map(i => `${i.qtd}× ${esc(i.nome)}`).join("<br>")}</p>` : p === null ? "Não encontramos esse pedido. Confira o código e os números." : `Consulte seu pedido pelo WhatsApp ${L.whatsappTexto}.`;
     } catch { r.textContent = "Não foi possível consultar agora. Tente de novo em instantes."; }
   }
 });

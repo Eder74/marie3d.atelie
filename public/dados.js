@@ -6,7 +6,8 @@ const avisa = () => ouvintes.forEach(f => f(dados));
 const ordena = l => l.sort((a, b) => b.criado.localeCompare(a.criado));
 const codigo = () => { const a = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", r = crypto.getRandomValues(new Uint8Array(5)); return [...r].map(x => a[x % a.length]).join(""); };
 const fim = s => String(s || "").replace(/\D/g, "").slice(-4);
-const publico = p => ({ id: p.id, status: p.status, pago: !!p.pago, criado: p.criado, itens: p.itens.map(i => ({ nome: i.nome, qtd: i.qtd })) });
+const publico = p => ({ id: p.id, status: p.status, pago: !!p.pago, criado: p.criado, itens: p.itens.map(i => ({ nome: i.nome, qtd: i.qtd })),
+  ...(p.valores ? { total: p.valores.total, recebido: p.pagamentos ? p.pagamentos.reduce((a, x) => a + x.valor, 0) : p.pago ? p.valores.total : 0 } : {}) });
 const limpo = o => JSON.parse(JSON.stringify(o)); // o Firestore não aceita undefined
 const falha = e => { console.error(e); BD.erro = "Sem conexão com os dados. Recarregue a página."; avisa(); };
 
